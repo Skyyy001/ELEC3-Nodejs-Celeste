@@ -47,7 +47,57 @@ function readFile(fileName) {
     console.log("Content:");
     console.log(content);
 }
+// Update a file by appending new content.
+function updateFile(fileName, content) {
+    const filePath = getFilePath(fileName);
 
+    if (!fs.existsSync(filePath)) {
+        throw new Error("File does not exist.");
+    }
+
+    fs.appendFileSync(filePath, "\n" + content, "utf8");
+
+    console.log("File updated successfully:", fileName);
+    console.log("Updated content:");
+    console.log(fs.readFileSync(filePath, "utf8"));
+}
+// Delete an existing text file.
+function deleteFile(fileName) {
+    const filePath = getFilePath(fileName);
+
+    fs.unlinkSync(filePath);
+
+    console.log("File deleted successfully:", fileName);
+}
+// Display all files and their information.
+function listFiles() {
+    const entries = fs.readdirSync(filesDirectory, {
+        withFileTypes: true
+    });
+
+    const files = entries.filter(entry => entry.isFile());
+
+    if (files.length === 0) {
+        console.log("No files found.");
+        return;
+    }
+
+    console.log("===== STORED FILES =====");
+
+    for (const file of files) {
+        const filePath = path.join(filesDirectory, file.name);
+
+        console.log("------------------------------");
+        console.log("Full path:", filePath);
+        console.log("File name:", path.basename(filePath));
+        console.log("Extension:", path.extname(filePath));
+        console.log("Contents:");
+        console.log(fs.readFileSync(filePath, "utf8"));
+    }
+
+    console.log("------------------------------");
+    console.log("Total files:", files.length);
+}
 // display program information.
 console.log("================================");
 console.log("       NODE.JS FILE MANAGER");
@@ -76,10 +126,30 @@ try {
             readFile(fileName);
             break;
 
+        case "update":
+            if (!content.trim()) {
+                throw new Error("Please enter additional content.");
+            }
+
+            updateFile(fileName, content);
+            break;
+
+        case "delete":
+            deleteFile(fileName);
+            break;
+
+        case "list":
+            listFiles();
+            break;
+
         default:
-            console.log("Available commands:");
+            console.log("Error: Unknown or missing command.");
+            console.log("\nAvailable commands:");
             console.log('node index.js create notes.txt "Hello"');
             console.log("node index.js read notes.txt");
+            console.log('node index.js update notes.txt "New text"');
+            console.log("node index.js delete notes.txt");
+            console.log("node index.js list");
     }
 
 } catch (error) {
