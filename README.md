@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | N1 | Project Setup and Package Management | [View Activity](set1/n1-setup/) |
 | N2 | Modular Calculator | [View Activity](set1/n2-calculator/) |
+| N3 | File Manager with fs and path | [View Activity](set1/n3-file-manager/) |
 
 ### N1 - Project Setup and Package Management
 
@@ -110,3 +111,78 @@ node index.js average 80 90 100
 **Invalid Numeric Input:**
 
 ![Invalid Number](set1/n2-calculator/screenshots/N2_08_Invalid_Number.png)
+
+
+### N3 - File Manager with fs and path
+
+A command-line file management program that demonstrates
+the built-in File System (fs) and path modules in Node.js.
+
+**Features:**
+
+- Create text files with user-provided content.
+- Read and display file contents.
+- Update files by appending new content.
+- Delete existing files.
+- List all stored files and their information.
+- Prevent accidental overwriting of existing files.
+- Handle missing files and invalid commands.
+
+**Built-in Modules:**
+
+- fs - Performs file creation, reading, updating,
+  deletion, and directory operations.
+- path - Constructs file paths and extracts file names
+  and extensions using path.join(), path.basename(),
+  and path.extname().
+
+**Generated Text Files:**
+
+- notes.txt
+- profile.txt
+- tasks.txt
+
+All text files are stored inside the files directory
+and were created using the program.
+
+**How to run:**
+
+```bash
+cd set1/n3-file-manager
+node index.js create demo.txt "Hello Node.js"
+node index.js read demo.txt
+node index.js update demo.txt "Additional content"
+node index.js list
+node index.js delete demo.txt
+```
+
+Use a new filename when creating a file to avoid
+duplicate file errors.
+
+**Create File:**
+
+![Create File](set1/n3-file-manager/screenshots/N3_01_Create_File.png)
+
+**Read File:**
+
+![Read File](set1/n3-file-manager/screenshots/N3_02_Read_File.png)
+
+**Read Missing File:**
+
+![Read Missing File](set1/n3-file-manager/screenshots/N3_03_Read_Missing_File.png)
+
+**Update File:**
+
+![Update File](set1/n3-file-manager/screenshots/N3_04_Update_File.png)
+
+**Delete File:**
+
+![Delete File](set1/n3-file-manager/screenshots/N3_05_Delete_File.png)
+
+**Delete Missing File:**
+
+![Delete Missing File](set1/n3-file-manager/screenshots/N3_06_Delete_Missing_File.png)
+
+**List Files:**
+
+![List Files](set1/n3-file-manager/screenshots/N3_07_List_Files.png)
