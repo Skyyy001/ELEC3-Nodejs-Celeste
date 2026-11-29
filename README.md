@@ -2,7 +2,7 @@
 
 **Student:** Antonio Caracas Celeste
 **Section:** IV-BSIT-A
-**Course:** ELEC 3 - Node.js
+**Course:** ELEC 3 - Elective 3
 
 ## Set 1 Activities
 
