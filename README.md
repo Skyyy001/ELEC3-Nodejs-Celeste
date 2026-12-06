@@ -194,6 +194,7 @@ duplicate file errors.
 | --- | --- | --- |
 | N4 | Basic HTTP Server | [View Activity](set2/n4-server/) |
 | N5 | Student REST-style API | [View Activity](set2/n5-api/) |
+| N6 | Middleware and API Testing | [View Activity](set2/n6-middleware/) |
 
 ## N4 - Basic HTTP Server
 
@@ -252,3 +253,48 @@ using GET, POST, PUT, and DELETE requests.
 ### Program Output
 
 ![Student REST API](set2/n5-api/screenshots/N5_01_API_Output.png)
+
+## N6 - Middleware and API Testing
+
+An extended version of the N5 Student REST API
+with custom middleware functions.
+
+### Features
+
+- Logger middleware
+- HTTP method, URL, and date/time logging
+- JSON Content-Type middleware
+- Middleware execution using next()
+- GET, POST, PUT, and DELETE endpoints
+- API testing using Postman
+
+### Middleware Execution Flow
+
+HTTP Request → Logger Middleware → JSON Middleware
+→ Route Handler → JSON Response
+
+### How to Run
+
+    node set2/n6-middleware/index.js
+
+Base URL: http://localhost:8000
+
+Use Postman to test the API endpoints.
+
+### Written Explanation
+
+[View N6 Answers](set2/n6-middleware/N6_answers.docx)
+
+### API Testing Screenshots
+
+![GET All Students](set2/n6-middleware/screenshots/N6_01_GET_All_Students.png)
+
+![GET Student by ID](set2/n6-middleware/screenshots/N6_02_GET_Student_By_ID.png)
+
+![POST Add Student](set2/n6-middleware/screenshots/N6_03_POST_Add_Student.png)
+
+![PUT Update Student](set2/n6-middleware/screenshots/N6_04_PUT_Update_Student.png)
+
+![DELETE Student](set2/n6-middleware/screenshots/N6_05_DELETE_Student.png)
+
+![Logger Output](set2/n6-middleware/screenshots/N6_06_Logger_Output.png)
