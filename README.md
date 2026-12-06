@@ -186,3 +186,51 @@ duplicate file errors.
 **List Files:**
 
 ![List Files](set1/n3-file-manager/screenshots/N3_07_List_Files.png)
+
+
+## Set 2 Activities
+
+| Activity | Description | Folder |
+| --- | --- | --- |
+| N4 | Basic HTTP Server | [View Activity](set2/n4-server/) |
+
+## N4 - Basic HTTP Server
+
+A Node.js web server using the built-in HTTP module
+to handle URL routes, requests, and responses.
+
+### Features
+
+- HTTP server listening on port 8000
+- Home page with student name and section
+- About page
+- Contact page
+- 404 Page not found response
+- Correct HTTP status codes and Content-Type headers
+
+### Routes
+
+| Route | Description | Status Code |
+| --- | --- | --- |
+| / | Home page | 200 |
+| /about | About page | 200 |
+| /contact | Contact page | 200 |
+| Unknown URL | Page not found | 404 |
+
+### How to Run
+
+    node set2/n4-server/index.js
+
+Open http://localhost:8000/ in a web browser.
+
+Press Ctrl+C to stop the server.
+
+### Program Output
+
+![Home Page](set2/n4-server/screenshots/N4_02_Home_Page.png)
+
+![About Page](set2/n4-server/screenshots/N4_03_About_Page.png)
+
+![Contact Page](set2/n4-server/screenshots/N4_04_Contact_Page.png)
+
+![404 Page](set2/n4-server/screenshots/N4_05_Page_Not_Found.png)
