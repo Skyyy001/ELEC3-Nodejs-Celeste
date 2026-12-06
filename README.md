@@ -193,6 +193,7 @@ duplicate file errors.
 | Activity | Description | Folder |
 | --- | --- | --- |
 | N4 | Basic HTTP Server | [View Activity](set2/n4-server/) |
+| N5 | Student REST-style API | [View Activity](set2/n5-api/) |
 
 ## N4 - Basic HTTP Server
 
@@ -234,3 +235,20 @@ Press Ctrl+C to stop the server.
 ![Contact Page](set2/n4-server/screenshots/N4_04_Contact_Page.png)
 
 ![404 Page](set2/n4-server/screenshots/N4_05_Page_Not_Found.png)
+
+## N5 - REST-style API
+
+A Node.js REST-style API that manages student records
+using GET, POST, PUT, and DELETE requests.
+
+### How to Run
+
+    node set2/n5-api/index.js
+
+### API Documentation
+
+[View API Endpoints](set2/n5-api/README.md)
+
+### Program Output
+
+![Student REST API](set2/n5-api/screenshots/N5_01_API_Output.png)

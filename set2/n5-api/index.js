@@ -29,7 +29,9 @@ let students = [
     }
 ];
 
-// Send a JSON response with the correct status code.
+let nextId = 4;
+
+// Send JSON responses.
 function sendJSON(res, statusCode, data) {
     res.writeHead(statusCode, {
         "Content-Type": "application/json"
@@ -38,43 +40,158 @@ function sendJSON(res, statusCode, data) {
     res.end(JSON.stringify(data));
 }
 
+// Read and parse the JSON request body.
+async function readBody(req) {
+    let body = "";
+
+    for await (const chunk of req) {
+        body += chunk;
+    }
+
+    return JSON.parse(body);
+}
+
+// Validate student information.
+function validStudent(data) {
+    return data &&
+        typeof data.name === "string" &&
+        data.name.trim() !== "" &&
+        typeof data.section === "string" &&
+        data.section.trim() !== "" &&
+        typeof data.grade === "number" &&
+        data.grade >= 0 &&
+        data.grade <= 100;
+}
+
 // Create the HTTP server.
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
 
     const method = req.method;
     const pathname = req.url.split("?")[0];
 
-    // GET all students.
-    if (method === "GET" && pathname === "/api/students") {
-        sendJSON(res, 200, students);
-    }
+    const idRoute = /^\/api\/students\/\d+$/.test(pathname);
 
-    // GET one student by ID.
-    else if (
-        method === "GET" &&
-        /^\/api\/students\/\d+$/.test(pathname)
-    ) {
-        const id = Number(pathname.split("/")[3]);
+    const id = idRoute
+        ? Number(pathname.split("/")[3])
+        : null;
 
-        const student = students.find(
-            student => student.id === id
-        );
+    try {
 
-        if (student) {
-            sendJSON(res, 200, student);
-        } else {
-            sendJSON(res, 404, {
-                message: "Student not found"
-            });
+        // GET all students.
+        if (method === "GET" && pathname === "/api/students") {
+
+            sendJSON(res, 200, students);
+
         }
+
+        // GET one student by ID.
+        else if (method === "GET" && idRoute) {
+
+            const student = students.find(
+                student => student.id === id
+            );
+
+            if (student) {
+                sendJSON(res, 200, student);
+            } else {
+                sendJSON(res, 404, {
+                    message: "Student not found"
+                });
+            }
+
+        }
+
+        // POST - Add a new student.
+        else if (method === "POST" && pathname === "/api/students") {
+
+            const data = await readBody(req);
+
+            if (!validStudent(data)) {
+                return sendJSON(res, 400, {
+                    message: "Invalid student information"
+                });
+            }
+
+            const newStudent = {
+                id: nextId++,
+                name: data.name,
+                section: data.section,
+                grade: data.grade
+            };
+
+            students.push(newStudent);
+
+            sendJSON(res, 201, newStudent);
+
+        }
+
+        // PUT - Update an existing student.
+        else if (method === "PUT" && idRoute) {
+
+            const student = students.find(
+                student => student.id === id
+            );
+
+            if (!student) {
+                return sendJSON(res, 404, {
+                    message: "Student not found"
+                });
+            }
+
+            const data = await readBody(req);
+
+            if (!validStudent(data)) {
+                return sendJSON(res, 400, {
+                    message: "Invalid student information"
+                });
+            }
+
+            student.name = data.name;
+            student.section = data.section;
+            student.grade = data.grade;
+
+            sendJSON(res, 200, student);
+
+        }
+
+        // DELETE - Remove a student.
+        else if (method === "DELETE" && idRoute) {
+
+            const index = students.findIndex(
+                student => student.id === id
+            );
+
+            if (index === -1) {
+                return sendJSON(res, 404, {
+                    message: "Student not found"
+                });
+            }
+
+            students.splice(index, 1);
+
+            sendJSON(res, 200, {
+                message: "Student deleted successfully"
+            });
+
+        }
+
+        // Handle unknown endpoints.
+        else {
+
+            sendJSON(res, 404, {
+                message: "Endpoint not found"
+            });
+
+        }
+
+    } catch (error) {
+
+        sendJSON(res, 400, {
+            message: "Invalid request body"
+        });
+
     }
 
-    // Handle unknown endpoints.
-    else {
-        sendJSON(res, 404, {
-            message: "Endpoint not found"
-        });
-    }
 });
 
 // Start the API server.
